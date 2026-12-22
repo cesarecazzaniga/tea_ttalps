@@ -11,6 +11,8 @@ scaleFactors = get_scale_factors(year)
 
 nEvents = -1
 
+#treeOutputFilePath = f"/data/dust/user/{os.environ['USER']}/ttalps_cms"
+
 applyLooseSkimming = True
 applyTTZLikeSkimming = False
 
@@ -20,7 +22,7 @@ eventsTreeNames = ("Events",)
 triggerSelection = get_IsoMu_trigger(year)
 
 eventCuts = {
-    "MET_pt": (30, 9999999),
+    "PuppiMET_pt": (30, 9999999),  #no more saved as MET
     "nLoosePATMuons": (1, 9999999),
     "nGoodJets": (4, 9999999),
     "nGoodMediumBtaggedJets": (1, 9999999),

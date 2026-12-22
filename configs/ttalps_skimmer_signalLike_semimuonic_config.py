@@ -8,6 +8,8 @@ scaleFactors = get_scale_factors(year)
 
 nEvents = -1
 
+treeOutputFilePath = "/afs/desy.de/user/c/cazzanig/private/tea_ttalps/tea_ttalps/test_skim.root"
+
 applyLooseSkimming = False
 applyTTZLikeSkimming = False
 
@@ -15,7 +17,7 @@ weightsBranchName = "genWeight"
 eventsTreeNames = ("Events",)
 
 eventCuts = {
-    "MET_pt": (50, 9999999),
+    "PuppiMET_pt": (50, 9999999),
     "nTightMuons": (1, 9999999),
     "nLooseMuons": (3, 9999999),
     "nLooseElectrons": (0, 0),
