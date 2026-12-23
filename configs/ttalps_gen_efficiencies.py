@@ -1,72 +1,67 @@
 import re
 
-# Generator-level filter efficiencies for the tt+ALP signal samples, measured separately (dimensionless).
-# Keyed by mass point "mAlp-<m>_ctau-<ctau>", independent of the year: the sample path
-# (e.g. "signals2017_new/tta_mAlp-0p35GeV_ctau-1e4mm") is reduced to that point for the lookup.
-# "uncertainty" is the absolute uncertainty on the efficiency.
-# Source/version: <fill in where these numbers come from>
+# Generator-level filter efficiencies for the tt+ALP signal samples (dimensionless), per year.
+#
+#   gen_efficiencies[<year>][<mass point>] = filter efficiency
+#
+#   <year>:       a tea year ("2017", "2022preEE", ...) or a plain year ("2022", covers 2022preEE and 2022postEE).
+#                 Lookup order: exact year, then plain year.
+#   <mass point>: "mAlp-<m>GeV_ctau-<ctau>mm"; sample paths (e.g. "signals2017_new/tta_mAlp-0p35GeV_ctau-1e4mm")
+#                 are reduced to this key for the lookup.
+#
+# To add a year, add a table "<year>": {...} with one entry per mass point and a line saying where the numbers
+# come from. A signal sample whose year or mass point is not listed raises an error, so no sample runs with 1 unnoticed.
 
 gen_efficiencies = {
-    "mAlp-0p35GeV_ctau-1e-5mm": {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-2GeV_ctau-1e-5mm":    {"filter_efficiency": 0.992, "uncertainty": 0.003984},
-    "mAlp-7GeV_ctau-1e-5mm":    {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-12GeV_ctau-1e-5mm":   {"filter_efficiency": 0.990, "uncertainty": 0.004450},
-    "mAlp-30GeV_ctau-1e-5mm":   {"filter_efficiency": 0.996, "uncertainty": 0.002823},
-    "mAlp-60GeV_ctau-1e-5mm":   {"filter_efficiency": 0.998, "uncertainty": 0.001998},
+  # Source: McM generator_parameters of the 2017 UL wmLHEGEN requests (values entered by the requester),
+  # read with mcm_filter_efficiency.py on 2026-12-23.
+  "2017": {
+    "mAlp-0p35GeV_ctau-1e-2mm": 0.9818,  # EXO-RunIISummer20UL17wmLHEGEN-08284
+    "mAlp-2GeV_ctau-1e-2mm":    0.9838,  # EXO-RunIISummer20UL17wmLHEGEN-08285
+    "mAlp-7GeV_ctau-1e-2mm":    0.9886,  # EXO-RunIISummer20UL17wmLHEGEN-08286
+    "mAlp-12GeV_ctau-1e-2mm":   0.9934,  # EXO-RunIISummer20UL17wmLHEGEN-08287
+    "mAlp-30GeV_ctau-1e-2mm":   0.9966,  # EXO-RunIISummer20UL17wmLHEGEN-08288
+    "mAlp-60GeV_ctau-1e-2mm":   0.9994,  # EXO-RunIISummer20UL17wmLHEGEN-08289
 
-    "mAlp-0p35GeV_ctau-1e-3mm": {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-2GeV_ctau-1e-3mm":    {"filter_efficiency": 0.992, "uncertainty": 0.003984},
-    "mAlp-7GeV_ctau-1e-3mm":    {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-12GeV_ctau-1e-3mm":   {"filter_efficiency": 0.990, "uncertainty": 0.004450},
-    "mAlp-30GeV_ctau-1e-3mm":   {"filter_efficiency": 0.996, "uncertainty": 0.002823},
-    "mAlp-60GeV_ctau-1e-3mm":   {"filter_efficiency": 0.998, "uncertainty": 0.001998},
+    "mAlp-0p35GeV_ctau-1e-1mm": 0.9818,  # EXO-RunIISummer20UL17wmLHEGEN-08290
+    "mAlp-2GeV_ctau-1e-1mm":    0.9838,  # EXO-RunIISummer20UL17wmLHEGEN-08291
+    "mAlp-7GeV_ctau-1e-1mm":    0.9886,  # EXO-RunIISummer20UL17wmLHEGEN-08292
+    "mAlp-12GeV_ctau-1e-1mm":   0.9934,  # EXO-RunIISummer20UL17wmLHEGEN-08293
+    "mAlp-30GeV_ctau-1e-1mm":   0.9966,  # EXO-RunIISummer20UL17wmLHEGEN-08294
+    "mAlp-60GeV_ctau-1e-1mm":   0.9994,  # EXO-RunIISummer20UL17wmLHEGEN-08295
 
-    "mAlp-0p35GeV_ctau-1e0mm":  {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-2GeV_ctau-1e0mm":     {"filter_efficiency": 0.992, "uncertainty": 0.003984},
-    "mAlp-7GeV_ctau-1e0mm":     {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-12GeV_ctau-1e0mm":    {"filter_efficiency": 0.990, "uncertainty": 0.004450},
-    "mAlp-30GeV_ctau-1e0mm":    {"filter_efficiency": 0.996, "uncertainty": 0.002823},
-    "mAlp-60GeV_ctau-1e0mm":    {"filter_efficiency": 0.998, "uncertainty": 0.001998},
+    "mAlp-2GeV_ctau-1e0mm":     0.9838,  # EXO-RunIISummer20UL17wmLHEGEN-08014
+    "mAlp-7GeV_ctau-1e0mm":     0.9878,  # EXO-RunIISummer20UL17wmLHEGEN-08015
+    "mAlp-12GeV_ctau-1e0mm":    0.9912,  # EXO-RunIISummer20UL17wmLHEGEN-08016
+    "mAlp-30GeV_ctau-1e0mm":    0.9966,  # EXO-RunIISummer20UL17wmLHEGEN-08017
+    "mAlp-60GeV_ctau-1e0mm":    0.9992,  # EXO-RunIISummer20UL17wmLHEGEN-08018
 
-    "mAlp-0p35GeV_ctau-1e1mm":  {"filter_efficiency": 0.896, "uncertainty": 0.013650},
-    "mAlp-2GeV_ctau-1e1mm":     {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-7GeV_ctau-1e1mm":     {"filter_efficiency": 0.986, "uncertainty": 0.005254},
-    "mAlp-12GeV_ctau-1e1mm":    {"filter_efficiency": 0.990, "uncertainty": 0.004450},
-    "mAlp-30GeV_ctau-1e1mm":    {"filter_efficiency": 0.996, "uncertainty": 0.002823},
-    "mAlp-60GeV_ctau-1e1mm":    {"filter_efficiency": 0.998, "uncertainty": 0.001998},
+    "mAlp-7GeV_ctau-1e1mm":     0.9878,  # EXO-RunIISummer20UL17wmLHEGEN-08020
+    "mAlp-30GeV_ctau-1e1mm":    0.9966,  # EXO-RunIISummer20UL17wmLHEGEN-08022
+    "mAlp-60GeV_ctau-1e1mm":    0.9992,  # EXO-RunIISummer20UL17wmLHEGEN-08023
 
-    "mAlp-0p35GeV_ctau-1e2mm":  {"filter_efficiency": 0.642, "uncertainty": 0.021440},
-    "mAlp-2GeV_ctau-1e2mm":     {"filter_efficiency": 0.838, "uncertainty": 0.016480},
-    "mAlp-7GeV_ctau-1e2mm":     {"filter_efficiency": 0.954, "uncertainty": 0.009368},
-    "mAlp-12GeV_ctau-1e2mm":    {"filter_efficiency": 0.974, "uncertainty": 0.007117},
-    "mAlp-30GeV_ctau-1e2mm":    {"filter_efficiency": 0.996, "uncertainty": 0.002823},
-    "mAlp-60GeV_ctau-1e2mm":    {"filter_efficiency": 0.998, "uncertainty": 0.001998},
+    "mAlp-7GeV_ctau-1e2mm":     0.9568,  # EXO-RunIISummer20UL17wmLHEGEN-08024
 
-    "mAlp-0p35GeV_ctau-1e3mm":  {"filter_efficiency": 0.522, "uncertainty": 0.022340},
-    "mAlp-2GeV_ctau-1e3mm":     {"filter_efficiency": 0.610, "uncertainty": 0.021810},
-    "mAlp-7GeV_ctau-1e3mm":     {"filter_efficiency": 0.708, "uncertainty": 0.020330},
-    "mAlp-12GeV_ctau-1e3mm":    {"filter_efficiency": 0.740, "uncertainty": 0.019620},
-    "mAlp-30GeV_ctau-1e3mm":    {"filter_efficiency": 0.864, "uncertainty": 0.015330},
-    "mAlp-60GeV_ctau-1e3mm":    {"filter_efficiency": 0.930, "uncertainty": 0.011410},
+    "mAlp-7GeV_ctau-1e3mm":     0.7220,  # EXO-RunIISummer20UL17wmLHEGEN-08025
 
-    "mAlp-0p35GeV_ctau-1e4mm":  {"filter_efficiency": 0.512, "uncertainty": 0.022350},
-    "mAlp-2GeV_ctau-1e4mm":     {"filter_efficiency": 0.548, "uncertainty": 0.022260},
-    "mAlp-7GeV_ctau-1e4mm":     {"filter_efficiency": 0.566, "uncertainty": 0.022170},
-    "mAlp-12GeV_ctau-1e4mm":    {"filter_efficiency": 0.582, "uncertainty": 0.022060},
-    "mAlp-30GeV_ctau-1e4mm":    {"filter_efficiency": 0.612, "uncertainty": 0.021790},
-    "mAlp-60GeV_ctau-1e4mm":    {"filter_efficiency": 0.654, "uncertainty": 0.021270},
+    "mAlp-0p35GeV_ctau-1e4mm":  0.5270,  # EXO-RunIISummer20UL17wmLHEGEN-08026
+    "mAlp-2GeV_ctau-1e4mm":     0.5558,  # EXO-RunIISummer20UL17wmLHEGEN-08027
+    "mAlp-7GeV_ctau-1e4mm":     0.5796,  # EXO-RunIISummer20UL17wmLHEGEN-08028
+    "mAlp-12GeV_ctau-1e4mm":    0.5890,  # EXO-RunIISummer20UL17wmLHEGEN-08029
+    "mAlp-30GeV_ctau-1e4mm":    0.6242,  # EXO-RunIISummer20UL17wmLHEGEN-08030
+    "mAlp-60GeV_ctau-1e4mm":    0.6680,  # EXO-RunIISummer20UL17wmLHEGEN-08031
 
-    "mAlp-0p35GeV_ctau-1e5mm":  {"filter_efficiency": 0.506, "uncertainty": 0.022360},
-    "mAlp-2GeV_ctau-1e5mm":     {"filter_efficiency": 0.534, "uncertainty": 0.022310},
-    "mAlp-7GeV_ctau-1e5mm":     {"filter_efficiency": 0.546, "uncertainty": 0.022270},
-    "mAlp-12GeV_ctau-1e5mm":    {"filter_efficiency": 0.552, "uncertainty": 0.022240},
-    "mAlp-30GeV_ctau-1e5mm":    {"filter_efficiency": 0.538, "uncertainty": 0.022300},
-    "mAlp-60GeV_ctau-1e5mm":    {"filter_efficiency": 0.552, "uncertainty": 0.022240},
+    "mAlp-0p35GeV_ctau-1e5mm":  0.5244,  # EXO-RunIISummer20UL17wmLHEGEN-08032
+    "mAlp-2GeV_ctau-1e5mm":     0.5488,  # EXO-RunIISummer20UL17wmLHEGEN-08033
+    "mAlp-7GeV_ctau-1e5mm":     0.5470,  # EXO-RunIISummer20UL17wmLHEGEN-08034
+    "mAlp-12GeV_ctau-1e5mm":    0.5482,  # EXO-RunIISummer20UL17wmLHEGEN-08035
+    "mAlp-30GeV_ctau-1e5mm":    0.5444,  # EXO-RunIISummer20UL17wmLHEGEN-08036
+    "mAlp-60GeV_ctau-1e5mm":    0.5574,  # EXO-RunIISummer20UL17wmLHEGEN-08037
+  },
 }
 
-
-
 _mass_point_pattern = re.compile(r"mAlp-[0-9p]+GeV_ctau-[0-9e\-p]+mm")
+_plain_year_pattern = re.compile(r"(20\d\d)")
 
 
 def get_mass_point(sample_path):
@@ -75,26 +70,24 @@ def get_mass_point(sample_path):
   return match.group(0) if match else None
 
 
-def _get_entry(sample_path):
+def _years_to_try(year):
+  """'2022preEE' -> ['2022preEE', '2022']; '2017' -> ['2017']."""
+  years = [str(year)]
+  plain = _plain_year_pattern.match(str(year))
+  if plain and plain.group(1) != str(year):
+    years.append(plain.group(1))
+  return years
+
+
+def get_gen_efficiency(sample_path, year):
+  """Filter efficiency for a sample in a given year: 1 for data and backgrounds; signal points must be listed."""
   mass_point = get_mass_point(sample_path)
   if mass_point is None:
     if "tta" in sample_path:
       raise ValueError(f"Could not read the ALP mass point from signal sample {sample_path}")
-    return None  # data or background
-  if mass_point not in gen_efficiencies:
-    raise ValueError(f"No gen efficiency defined for {mass_point} (sample {sample_path})")
-  return gen_efficiencies[mass_point]
-
-
-def get_gen_efficiency(sample_path):
-  """Filter efficiency for a sample: 1 for data and backgrounds; signal points must be listed."""
-  entry = _get_entry(sample_path)
-  return 1.0 if entry is None else entry["filter_efficiency"]
-
-
-def get_gen_efficiency_uncertainty(sample_path, relative=False):
-  """Absolute (or relative) uncertainty on the filter efficiency; 0 for data and backgrounds."""
-  entry = _get_entry(sample_path)
-  if entry is None:
-    return 0.0
-  return entry["uncertainty"] / entry["filter_efficiency"] if relative else entry["uncertainty"]
+    return 1.0  # data or background
+  for table in _years_to_try(year):
+    if mass_point in gen_efficiencies.get(table, {}):
+      return gen_efficiencies[table][mass_point]
+  raise ValueError(f"No gen efficiency defined for {mass_point} in year {year} (sample {sample_path}); "
+                   f"tables available: {list(gen_efficiencies)}")

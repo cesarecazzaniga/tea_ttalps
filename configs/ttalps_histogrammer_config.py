@@ -34,7 +34,7 @@ nEvents = -1
 apply_signal_gen_efficiencies = True
 
 if apply_signal_gen_efficiencies:
-  genEfficiency = get_gen_efficiency(sample_path)  # raises if a signal sample has no efficiency
+  genEfficiency = get_gen_efficiency(sample_path, year)  # raises if a signal sample has no efficiency
 else:
   genEfficiency = 1.0
 
